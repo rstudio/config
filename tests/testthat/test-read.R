@@ -1,6 +1,5 @@
-
 test_that("configuration file can be loaded", {
-  config::get() %>%
+  config::get() |>
     expect_type("list")
 })
 
@@ -29,13 +28,17 @@ test_that("configuration can be read from alternate file", {
 
 test_that("active configuration can be changed via an environment variable", {
   # restore previous state of environment after test
-  previous_config <- Sys.getenv("R_CONFIG_ACTIVE", unset = NA);
-  on.exit({
-    if (!is.na(previous_config))
-      Sys.setenv(R_CONFIG_ACTIVE = previous_config)
-    else
-      Sys.unsetenv("R_CONFIG_ACTIVE")
-  }, add = TRUE)
+  previous_config <- Sys.getenv("R_CONFIG_ACTIVE", unset = NA)
+  on.exit(
+    {
+      if (!is.na(previous_config)) {
+        Sys.setenv(R_CONFIG_ACTIVE = previous_config)
+      } else {
+        Sys.unsetenv("R_CONFIG_ACTIVE")
+      }
+    },
+    add = TRUE
+  )
 
   Sys.setenv(R_CONFIG_ACTIVE = "production")
   expect_identical(config::get("shape"), "circle")
@@ -52,4 +55,3 @@ test_that("expressions are evaluated recursively", {
     list(shape = "circle", taste = "sweet")
   )
 })
-
