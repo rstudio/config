@@ -52,7 +52,7 @@ The `config` package makes it easy to manage environment specific configuration 
 
 ## Installation
 
-You can install the `config` package from CRAN by using:
+You can install the `config` package from CRAN:
 
 ``` r
 install.packages("config")
