@@ -18,8 +18,7 @@ test_that("search for config file properly terminates", {
 })
 
 test_that("search for config file works without directory", {
-  old <- setwd("parent")
-  on.exit(setwd(old))
+  withr::local_dir("parent")
   expect_identical(config::get("color", file = "config-multiple.yml"),
                    "red")
 })
