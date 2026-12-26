@@ -42,7 +42,10 @@
 <p>New features:</p>
 <ul><li>Allow expressions in the <code>inherits:</code> line of the yaml file (<a href="https://github.com/rstudio/config/issues/38" class="external-link">#38</a>)</li>
 </ul><p>Bug fixes:</p>
-<ul><li>Fixes bug introduced in v0.3.2 where the result of <code><a href="../reference/get.html">config::get()</a></code> doesn’t have the correct class, resulting in problems converting to JSON (<a href="https://github.com/rstudio/config/issues/49" class="external-link">#49</a>)</li>
+<ul><li><p>Fixes bug introduced in v0.3.2 where the result of <code><a href="../reference/get.html">config::get()</a></code> doesn’t have the correct class, resulting in problems converting to JSON (<a href="https://github.com/rstudio/config/issues/49" class="external-link">#49</a>)</p></li>
+<li><p><code><a href="../reference/get.html">config::get()</a></code> now warns if the requested configuration, or one named in <code>inherits:</code>, isn’t defined in the file. Previously it silently used the default configuration (<a href="https://github.com/rstudio/config/issues/59" class="external-link">#59</a>).</p></li>
+<li><p><code><a href="../reference/get.html">config::get()</a></code> now returns a sequence that mixes integers and decimals, e.g. <code>[-25, -11.5]</code>, as a numeric vector rather than a list (<a href="https://github.com/rstudio/config/issues/55" class="external-link">#55</a>).</p></li>
+<li><p><code><a href="../reference/get.html">config::get()</a></code> and <code><a href="../reference/merge.html">config::merge()</a></code> now replace unnamed lists, e.g. a YAML sequence of mappings, instead of ignoring the new values (<a href="https://github.com/vpanfilov" class="external-link">@vpanfilov</a>, <a href="https://github.com/rstudio/config/issues/24" class="external-link">#24</a>).</p></li>
 </ul><p>Other:</p>
 <ul><li>New package logo</li>
 </ul></div>

@@ -1,6 +1,7 @@
 # Merge two configurations. Always use as `config::merge()`.
 
-Merge one configuration into another recursively.
+Merge one configuration into another recursively. Named lists are merged
+by name. Unnamed lists are replaced, not combined.
 
 ## Usage
 

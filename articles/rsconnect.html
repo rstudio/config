@@ -158,7 +158,7 @@ new environment variable for your Connect app, called
 R
 </p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">config</span><span class="fu">::</span><span class="fu"><a href="../reference/get.html">get</a></span><span class="op">(</span><span class="st">"trials"</span>, config <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Sys.getenv.html" class="external-link">Sys.getenv</a></span><span class="op">(</span><span class="st">"R_CONFIG_ACTIVE_APP"</span><span class="op">)</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu">config</span><span class="fu">::</span><span class="fu"><a href="../reference/get.html">get</a></span><span class="op">(</span><span class="st">"trials"</span>, config <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Sys.getenv.html" class="external-link">Sys.getenv</a></span><span class="op">(</span><span class="st">"R_CONFIG_ACTIVE_APP"</span>, <span class="st">"default"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 5</span></span></code></pre></div>
 <p>Again, this example utilizes the inheritance of <code>config</code>
 yaml files, by having a common configuration for <code>rsconnect</code>

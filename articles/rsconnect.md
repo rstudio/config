@@ -101,7 +101,7 @@ R
 
 ``` r
 
-config::get("trials", config = Sys.getenv("R_CONFIG_ACTIVE_APP"))
+config::get("trials", config = Sys.getenv("R_CONFIG_ACTIVE_APP", "default"))
 #> [1] 5
 ```
 

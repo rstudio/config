@@ -14,6 +14,24 @@ Bug fixes:
   doesn’t have the correct class, resulting in problems converting to
   JSON ([\#49](https://github.com/rstudio/config/issues/49))
 
+- [`config::get()`](https://rstudio.github.io/config/reference/get.md)
+  now warns if the requested configuration, or one named in `inherits:`,
+  isn’t defined in the file. Previously it silently used the default
+  configuration ([\#59](https://github.com/rstudio/config/issues/59)).
+
+- [`config::get()`](https://rstudio.github.io/config/reference/get.md)
+  now returns a sequence that mixes integers and decimals, e.g.
+  `[-25, -11.5]`, as a numeric vector rather than a list
+  ([\#55](https://github.com/rstudio/config/issues/55)).
+
+- [`config::get()`](https://rstudio.github.io/config/reference/get.md)
+  and
+  [`config::merge()`](https://rstudio.github.io/config/reference/merge.md)
+  now replace unnamed lists, e.g. a YAML sequence of mappings, instead
+  of ignoring the new values
+  ([@vpanfilov](https://github.com/vpanfilov),
+  [\#24](https://github.com/rstudio/config/issues/24)).
+
 Other:
 
 - New package logo

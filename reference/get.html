@@ -66,7 +66,8 @@ single named value or all values as a list.</p>
 <dt id="arg-config">config<a class="anchor" aria-label="anchor" href="#arg-config"></a></dt>
 <dd><p>Name of configuration to read from. Defaults to
 the value of the <code>R_CONFIG_ACTIVE</code> environment variable
-("default" if the variable does not exist).</p></dd>
+("default" if the variable does not exist). If the configuration isn't
+defined in the file, the default configuration is used, with a warning.</p></dd>
 
 
 <dt id="arg-file">file<a class="anchor" aria-label="anchor" href="#arg-file"></a></dt>
