@@ -16,7 +16,8 @@ Configuration which includes the values from
 \code{merge_config} merged into \code{base_config}.
 }
 \description{
-Merge one configuration into another recursively.
+Merge one configuration into another recursively. Named lists are merged by
+name. Unnamed lists are replaced, not combined.
 }
 \section{Warning - Do not attach the package using library(config)}{
 

@@ -17,6 +17,9 @@ configuration (#59).
 - `config::get()` now returns a sequence that mixes integers and decimals, e.g.
 `[-25, -11.5]`, as a numeric vector rather than a list (#55).
 
+- `config::get()` and `config::merge()` now replace unnamed lists, e.g. a YAML
+sequence of mappings, instead of ignoring the new values (@vpanfilov, #24).
+
 Other:
 
 - New package logo
