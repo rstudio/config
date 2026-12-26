@@ -2,7 +2,8 @@
 
 #' Merge two configurations. Always use as `config::merge()`.
 #'
-#' Merge one configuration into another recursively.
+#' Merge one configuration into another recursively. Named lists are merged by
+#' name. Unnamed lists are replaced, not combined.
 #'
 #' @section Warning - Do not attach the package using library(config):
 #'
@@ -30,6 +31,10 @@ merge <- function(base_config, merge_config) {
 
 
 
+is_mapping <- function(x) {
+  is.list(x) && !is.null(names(x))
+}
+
 # Recursively merge two lists (extracted from code used by rmarkdown
 # package to merge _output.yml, _site.yml, front matter, etc.:
 # https://github.com/rstudio/rmarkdown/blob/master/R/util.R#L174)
@@ -43,7 +48,8 @@ merge_lists <- function (base_list, overlay_list, recursive = TRUE) {
     for (name in names(overlay_list)) {
       base <- base_list[[name]]
       overlay <- overlay_list[[name]]
-      if (is.list(base) && is.list(overlay) && recursive)
+      # only merge mappings: sequences have no names to match, so replace them
+      if (is_mapping(base) && is_mapping(overlay) && recursive)
         merged_list[[name]] <- merge_lists(base, overlay)
       else {
         merged_list[[name]] <- NULL

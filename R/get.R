@@ -20,7 +20,8 @@
 #'
 #' @param config Name of configuration to read from. Defaults to
 #'   the value of the `R_CONFIG_ACTIVE` environment variable
-#'   ("default" if the variable does not exist).
+#'   ("default" if the variable does not exist). If the configuration isn't
+#'   defined in the file, the default configuration is used, with a warning.
 #'
 #' @param file Configuration file to read from (defaults to
 #'   `"config.yml"`). If the file isn't found at the location
@@ -79,7 +80,7 @@ get <- function(value = NULL,
     }),
     readLines.warn = FALSE
   )
-
+  config_yaml <- simplify_numeric(config_yaml)
 
   # get the default config (required)
   default_config <- config_yaml[["default"]]
@@ -106,6 +107,13 @@ get <- function(value = NULL,
     # another configuration. if it does then resolve and merge with it,
     if (!identical(config, "default")) {
       for (cfg in active_config$inherits) {
+        if (!cfg %in% names(config_yaml)) {
+          warn_unknown_config(
+            sprintf("Configuration '%s' inherits from unknown configuration '%s'", config, cfg),
+            config_yaml,
+            file
+          )
+        }
         active_config <- merge_lists(do_get(cfg, c(cfg, inherited)),
                                      active_config)
       }
@@ -113,6 +121,14 @@ get <- function(value = NULL,
 
     # return the config
     active_config
+  }
+
+  if (!config %in% names(config_yaml)) {
+    warn_unknown_config(
+      sprintf("Unknown configuration '%s', using 'default'", config),
+      config_yaml,
+      file
+    )
   }
 
   # merge the specified configuration with the default configuration
@@ -167,6 +183,27 @@ get <- function(value = NULL,
       class = c("config", class(active_config))
     )
 
+}
+
+warn_unknown_config <- function(problem, config_yaml, file) {
+  warning(
+    problem, ".\n",
+    basename(file), " defines: ", paste(names(config_yaml), collapse = ", "), ".",
+    call. = FALSE
+  )
+}
+
+# yaml returns a sequence that mixes integers and decimals as a list
+simplify_numeric <- function(x) {
+  if (!is.list(x)) {
+    return(x)
+  }
+  is_number <- vapply(x, function(el) is.numeric(el) && length(el) == 1, logical(1))
+  if (length(x) > 0 && is.null(names(x)) && all(is_number)) {
+    return(as.numeric(unlist(x)))
+  }
+  x[] <- lapply(x, simplify_numeric)
+  x
 }
 
 #' @export

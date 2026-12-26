@@ -88,7 +88,7 @@ If using a version of Connect less than or equal to `2023.05.0`, you can use `co
 Specifically, you must specify a different `config` argument to `config::get()`.  For example, you can create a new environment variable for your Connect app, called `R_CONFIG_ACTIVE_APP`, and then use `config::get()` like this:
 
 ```{r, with_config=TRUE, config_yml="config_yaml"}
-config::get("trials", config = Sys.getenv("R_CONFIG_ACTIVE_APP"))
+config::get("trials", config = Sys.getenv("R_CONFIG_ACTIVE_APP", "default"))
 ```
 
 Again, this example utilizes the inheritance of `config` yaml files, by having a common configuration for `rsconnect` and staging and prod configurations that inherit from the `rsconnect` configuration.

@@ -16,7 +16,8 @@ get(
 
 \item{config}{Name of configuration to read from. Defaults to
 the value of the \code{R_CONFIG_ACTIVE} environment variable
-("default" if the variable does not exist).}
+("default" if the variable does not exist). If the configuration isn't
+defined in the file, the default configuration is used, with a warning.}
 
 \item{file}{Configuration file to read from (defaults to
 \code{"config.yml"}). If the file isn't found at the location

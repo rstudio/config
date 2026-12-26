@@ -55,3 +55,31 @@ test_that("expressions are evaluated recursively", {
     list(shape = "circle", taste = "sweet")
   )
 })
+
+test_that("sequences mixing integers and decimals are numeric vectors (#55)", {
+  yaml <- "
+default:
+  limits: [-25, -11.5]
+  nested:
+    limits: [1, 2.5]
+  records:
+    - range: [0, 0.5]
+"
+  config <- with_config(yaml, config::get())
+  expect_identical(config$limits, c(-25, -11.5))
+  expect_identical(config$nested$limits, c(1, 2.5))
+  expect_identical(config$records[[1]]$range, c(0, 0.5))
+})
+
+test_that("other sequences keep their type (#55)", {
+  yaml <- "
+default:
+  integers: [1, 2]
+  mixed: [1, x]
+  mapping: {a: 1, b: 2.5}
+"
+  config <- with_config(yaml, config::get())
+  expect_identical(config$integers, 1:2)
+  expect_identical(config$mixed, list(1L, "x"))
+  expect_identical(config$mapping, list(a = 1L, b = 2.5))
+})
