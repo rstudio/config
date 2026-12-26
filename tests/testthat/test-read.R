@@ -107,3 +107,18 @@ test_that("explicit file argument does not substitute .yaml for .yml (#51)", {
     regexp = "not found in current working"
   )
 })
+
+test_that("R_CONFIG_FILE takes priority over the default files (#51)", {
+  dir <- withr::local_tempdir()
+  withr::local_dir(dir)
+
+  writeLines(c("default:", "  source: yaml"), "config.yaml")
+  writeLines(c("default:", "  source: custom"), "custom.yml")
+
+  withr::local_envvar(R_CONFIG_FILE = "custom.yml")
+  expect_identical(config::get("source"), "custom")
+
+  # no fallback to config.yaml if the named file is missing
+  withr::local_envvar(R_CONFIG_FILE = "config.yml")
+  expect_error(config::get("source"), regexp = "not found in current working")
+})

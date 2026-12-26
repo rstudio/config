@@ -23,11 +23,12 @@
 #'   ("default" if the variable does not exist). If the configuration isn't
 #'   defined in the file, the default configuration is used, with a warning.
 #'
-#' @param file Configuration file to read from (defaults to
-#'   `"config.yml"`, or `"config.yaml"` if `"config.yml"` does not exist).
-#'   If the file isn't found at the location
-#'   specified then parent directories are searched for a file
-#'   of the same name.
+#' @param file Configuration file to read from. Defaults to the value of the
+#'   `R_CONFIG_FILE` environment variable. If that isn't set, each directory is
+#'   checked for `"config.yml"` and then `"config.yaml"`, starting with the
+#'   working directory, and the nearest file is used. If you specify a file and
+#'   it isn't found, parent directories are searched for a file of the same
+#'   name.
 #'
 #' @param use_parent `TRUE` to scan parent directories for
 #'   configuration files if the specified config file isn't found.
