@@ -25,8 +25,8 @@
 [![CRAN
 status](https://www.r-pkg.org/badges/version/config)](https://CRAN.R-project.org/package=config)
 [![CRAN RStudio mirror
-downloads](https://cranlogs.r-pkg.org/badges/miniCRAN)](https://www.r-pkg.org/pkg/miniCRAN)
-[![R-CMD-check](https://github.com/rstudio/config/workflows/R-CMD-check/badge.svg)](https://github.com/rstudio/config/actions)
+downloads](https://cranlogs.r-pkg.org/badges/config)](https://www.r-pkg.org/pkg/config)
+[![R-CMD-check](https://github.com/rstudio/config/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/rstudio/config/actions/workflows/R-CMD-check.yaml)
 [![Codecov test
 coverage](https://codecov.io/gh/rstudio/config/branch/main/graph/badge.svg)](https://app.codecov.io/gh/rstudio/config?branch=main)
 <!-- badges: end -->
@@ -37,7 +37,7 @@ for development, testing, and production environments.
 
 ## Installation
 
-You can install the `config` package from CRAN by using:
+You can install the `config` package from CRAN:
 
 ``` r
 install.packages("config")

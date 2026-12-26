@@ -1,6 +1,5 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
-README\.md
 README_files
 vignettes/.*html
 ^issues$

@@ -15,9 +15,6 @@ reference:
 
 
 authors:
-  RStudio:
-    href: https://www.rstudio.com
-    html: <img src='https://www.tidyverse.org/rstudio-logo.svg' alt='RStudio' width='72' />
   Posit, PBC:
     href: https://www.posit.co
     html: >-
