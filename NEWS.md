@@ -10,6 +10,10 @@ Bug fixes:
 - Fixes bug introduced in v0.3.2 where the result of `config::get()` doesn't 
 have the correct class, resulting in problems converting to JSON (#49)
 
+- `config::get()` now warns if the requested configuration, or one named in
+`inherits:`, isn't defined in the file. Previously it silently used the default
+configuration (#59).
+
 Other:
 
 - New package logo

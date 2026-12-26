@@ -71,3 +71,40 @@ test_that("inheritance can be an expression", {
   )
   })
 })
+
+test_that("unknown configuration warns and uses the default (#59)", {
+  expect_snapshot(value <- config::get("color", config = "developmnt"))
+  expect_identical(value, "red")
+})
+
+test_that("unknown R_CONFIG_ACTIVE warns (#59)", {
+  withr::local_envvar(R_CONFIG_ACTIVE = "PRODUCTION")
+  expect_warning(config::get("color"), "Unknown configuration 'PRODUCTION'")
+})
+
+test_that("inheriting from an unknown configuration warns (#59)", {
+  yaml <- "
+default:
+  a: 1
+prod:
+  inherits: tset
+  b: 2
+"
+  expect_warning(
+    b <- with_config(yaml, config::get("b", config = "prod")),
+    "Configuration 'prod' inherits from unknown configuration 'tset'"
+  )
+  expect_identical(b, 2L)
+})
+
+test_that("a configuration that exists but is empty does not warn (#59)", {
+  yaml <- "
+default:
+  a: 1
+prod:
+"
+  expect_no_warning(
+    a <- with_config(yaml, config::get("a", config = "prod"))
+  )
+  expect_identical(a, 1L)
+})
