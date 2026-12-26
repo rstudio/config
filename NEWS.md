@@ -14,6 +14,9 @@ have the correct class, resulting in problems converting to JSON (#49)
 `inherits:`, isn't defined in the file. Previously it silently used the default
 configuration (#59).
 
+- `config::get()` now returns a sequence that mixes integers and decimals, e.g.
+`[-25, -11.5]`, as a numeric vector rather than a list (#55).
+
 Other:
 
 - New package logo

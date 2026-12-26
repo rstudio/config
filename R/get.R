@@ -80,7 +80,7 @@ get <- function(value = NULL,
     }),
     readLines.warn = FALSE
   )
-
+  config_yaml <- simplify_numeric(config_yaml)
 
   # get the default config (required)
   default_config <- config_yaml[["default"]]
@@ -191,6 +191,19 @@ warn_unknown_config <- function(problem, config_yaml, file) {
     basename(file), " defines: ", paste(names(config_yaml), collapse = ", "), ".",
     call. = FALSE
   )
+}
+
+# yaml returns a sequence that mixes integers and decimals as a list
+simplify_numeric <- function(x) {
+  if (!is.list(x)) {
+    return(x)
+  }
+  is_number <- vapply(x, function(el) is.numeric(el) && length(el) == 1, logical(1))
+  if (length(x) > 0 && is.null(names(x)) && all(is_number)) {
+    return(as.numeric(unlist(x)))
+  }
+  x[] <- lapply(x, simplify_numeric)
+  x
 }
 
 #' @export
