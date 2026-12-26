@@ -20,7 +20,8 @@ the value of the \code{R_CONFIG_ACTIVE} environment variable
 defined in the file, the default configuration is used, with a warning.}
 
 \item{file}{Configuration file to read from (defaults to
-\code{"config.yml"}). If the file isn't found at the location
+\code{"config.yml"}, or \code{"config.yaml"} if \code{"config.yml"} does not exist).
+If the file isn't found at the location
 specified then parent directories are searched for a file
 of the same name.}
 

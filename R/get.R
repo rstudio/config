@@ -24,7 +24,8 @@
 #'   defined in the file, the default configuration is used, with a warning.
 #'
 #' @param file Configuration file to read from (defaults to
-#'   `"config.yml"`). If the file isn't found at the location
+#'   `"config.yml"`, or `"config.yaml"` if `"config.yml"` does not exist).
+#'   If the file isn't found at the location
 #'   specified then parent directories are searched for a file
 #'   of the same name.
 #'
@@ -47,27 +48,24 @@ get <- function(value = NULL,
                 use_parent = TRUE) {
 
   # find the file (scan parent directories above if need be)
-  file <- normalizePath(file, mustWork = FALSE)
-  if (use_parent) {
-    while (!file.exists(file)) {
-      # normalize path
-      file <- normalizePath(file, mustWork = FALSE)
-
-      # check if we are at the end of the search
-      file_dir <- normalizePath(dirname(file), mustWork = FALSE)
-      parent_dir <- normalizePath(dirname(file_dir), mustWork = FALSE)
-      if (file_dir == parent_dir)
-        break
-
-      # search one directory up
-      file <- file.path(parent_dir, basename(file))
-    }
+  default_file <- missing(file) &&
+    is.na(Sys.getenv("R_CONFIG_FILE", unset = NA_character_))
+  if (default_file) {
+    candidates <- c("config.yml", "config.yaml")
+    search_dir <- "."
+  } else {
+    file <- normalizePath(file, mustWork = FALSE)
+    candidates <- basename(file)
+    search_dir <- dirname(file)
   }
 
+  file <- find_config_file(candidates, search_dir, use_parent)
+
   # check for file existence
-  if (!file.exists(file)) {
-    stop("Config file ", basename(file), " not found in current working ",
-         "directory", ifelse(use_parent, " or parent directories", ""))
+  if (is.null(file)) {
+    stop("Config file ", paste(candidates, collapse = " or "),
+         " not found in current working directory",
+         ifelse(use_parent, " or parent directories", ""))
   }
 
   # load the yaml
@@ -183,6 +181,36 @@ get <- function(value = NULL,
       class = c("config", class(active_config))
     )
 
+}
+
+find_config_file <- function(candidates, dir, use_parent) {
+  candidates <- candidates[nzchar(candidates)]
+  if (!length(candidates)) {
+    return(NULL)
+  }
+
+  dir <- normalizePath(dir, mustWork = FALSE)
+  repeat {
+    for (candidate in candidates) {
+      path <- file.path(dir, candidate)
+      if (file.exists(path) && !dir.exists(path)) {
+        return(normalizePath(path, mustWork = FALSE))
+      }
+    }
+
+    if (!use_parent) {
+      break
+    }
+
+    parent_dir <- normalizePath(dirname(dir), mustWork = FALSE)
+    if (dir == parent_dir) {
+      break
+    }
+
+    dir <- parent_dir
+  }
+
+  NULL
 }
 
 warn_unknown_config <- function(problem, config_yaml, file) {
