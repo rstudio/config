@@ -16,3 +16,5 @@ vignettes/.*html
 ^doc$
 ^Meta$
 ^CRAN-SUBMISSION$
+^CLAUDE\.md$
+^\.claude$
