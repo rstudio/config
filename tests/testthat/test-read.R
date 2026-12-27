@@ -83,3 +83,42 @@ default:
   expect_identical(config$mixed, list(1L, "x"))
   expect_identical(config$mapping, list(a = 1L, b = 2.5))
 })
+
+test_that("config.yaml is discovered by default (#51)", {
+  dir <- withr::local_tempdir()
+  withr::local_dir(dir)
+  withr::local_envvar(R_CONFIG_FILE = NA)
+
+  writeLines(c("default:", "  source: yaml"), "config.yaml")
+  expect_identical(config::get("source"), "yaml")
+
+  writeLines(c("default:", "  source: yml"), "config.yml")
+  expect_identical(config::get("source"), "yml")
+})
+
+test_that("explicit file argument does not substitute .yaml for .yml (#51)", {
+  dir <- withr::local_tempdir()
+  withr::local_dir(dir)
+  withr::local_envvar(R_CONFIG_FILE = NA)
+
+  writeLines(c("default:", "  source: yaml"), "config.yaml")
+  expect_error(
+    config::get("source", file = "config.yml", use_parent = FALSE),
+    regexp = "not found in current working"
+  )
+})
+
+test_that("R_CONFIG_FILE takes priority over the default files (#51)", {
+  dir <- withr::local_tempdir()
+  withr::local_dir(dir)
+
+  writeLines(c("default:", "  source: yaml"), "config.yaml")
+  writeLines(c("default:", "  source: custom"), "custom.yml")
+
+  withr::local_envvar(R_CONFIG_FILE = "custom.yml")
+  expect_identical(config::get("source"), "custom")
+
+  # no fallback to config.yaml if the named file is missing
+  withr::local_envvar(R_CONFIG_FILE = "config.yml")
+  expect_error(config::get("source"), regexp = "not found in current working")
+})
