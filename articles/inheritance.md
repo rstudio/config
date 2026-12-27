@@ -180,6 +180,12 @@ If the config file violates these limitations,
 [`config::get()`](https://rstudio.github.io/config/reference/get.md)
 will throw an error.
 
+If you request a single value, e.g. `config::get("dataset")`, only the
+expressions in that value are evaluated. If you call
+[`config::get()`](https://rstudio.github.io/config/reference/get.md)
+without a value, all expressions in the active configuration are
+evaluated.
+
 As an example, let’s say you want to construct a configuration that
 computes a location based on a filename and a folder.
 

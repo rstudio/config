@@ -14,6 +14,12 @@ New features:
   a `config.yml` further up ([@M-Colley](https://github.com/M-Colley),
   [\#51](https://github.com/rstudio/config/issues/51)).
 
+- `config::get("value")` now only evaluates the R expressions in the
+  requested value. An expression that fails elsewhere in the
+  configuration no longer causes an error unless you request that value
+  or the whole configuration
+  ([\#57](https://github.com/rstudio/config/issues/57)).
+
 Bug fixes:
 
 - Fixes bug introduced in v0.3.2 where the result of

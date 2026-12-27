@@ -18,7 +18,8 @@ get(
 
 - value:
 
-  Name of value (`NULL` to read all values)
+  Name of value (`NULL` to read all values). If you request a single
+  value, R expressions in other values aren't evaluated.
 
 - config:
 

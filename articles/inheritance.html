@@ -227,6 +227,10 @@ file that it inherits from.</li>
 </ul>
 <p>If the config file violates these limitations,
 <code><a href="../reference/get.html">config::get()</a></code> will throw an error.</p>
+<p>If you request a single value,
+e.g. <code>config::get("dataset")</code>, only the expressions in that
+value are evaluated. If you call <code><a href="../reference/get.html">config::get()</a></code> without a
+value, all expressions in the active configuration are evaluated.</p>
 <p>As an example, let’s say you want to construct a configuration that
 computes a location based on a filename and a folder.</p>
 <div class="section level3">
