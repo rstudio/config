@@ -12,7 +12,8 @@ get(
 )
 }
 \arguments{
-\item{value}{Name of value (\code{NULL} to read all values)}
+\item{value}{Name of value (\code{NULL} to read all values). If you request a
+single value, R expressions in other values aren't evaluated.}
 
 \item{config}{Name of configuration to read from. Defaults to
 the value of the \code{R_CONFIG_ACTIVE} environment variable
