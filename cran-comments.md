@@ -1,4 +1,4 @@
-This is a minor release with two new features and several bug fixes. See `NEWS.md` for details.
+This is a minor release with three new features and several bug fixes. See `NEWS.md` for details.
 
 ## R CMD check results
 

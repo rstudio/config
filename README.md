@@ -94,9 +94,24 @@ config::get("dataset")
 #> [1] "data-sampled.csv"
 ```
 
-The `config::get()` function takes an optional `config` argument which
-determines which configuration to read values from (the “default”
-configuration is used if none is specified).
+By default, `config::get()` reads the configuration named in the
+`R_CONFIG_ACTIVE` environment variable, or the `default` configuration
+if that variable isn’t set. This means the same code can use different
+values in each environment:
+
+<p class="codeblock-label">
+
+R
+</p>
+
+``` r
+Sys.setenv(R_CONFIG_ACTIVE = "production")
+config::get("trials")
+#> [1] 30
+```
+
+You can also choose a configuration with the `config` argument,
+e.g. `config::get("trials", config = "production")`.
 
 ## Vignettes
 
