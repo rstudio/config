@@ -7,6 +7,13 @@ New features:
 - Allow expressions in the `inherits:` line of the yaml file
   ([\#38](https://github.com/rstudio/config/issues/38))
 
+- [`config::get()`](https://rstudio.github.io/config/reference/get.md)
+  now finds `config.yaml` as well as `config.yml` by default. Each
+  directory is checked for `config.yml` and then `config.yaml` before
+  moving to its parent, so a `config.yaml` is now used in preference to
+  a `config.yml` further up ([@M-Colley](https://github.com/M-Colley),
+  [\#51](https://github.com/rstudio/config/issues/51)).
+
 Bug fixes:
 
 - Fixes bug introduced in v0.3.2 where the result of

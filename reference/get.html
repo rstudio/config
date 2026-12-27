@@ -71,10 +71,12 @@ defined in the file, the default configuration is used, with a warning.</p></dd>
 
 
 <dt id="arg-file">file<a class="anchor" aria-label="anchor" href="#arg-file"></a></dt>
-<dd><p>Configuration file to read from (defaults to
-<code>"config.yml"</code>). If the file isn't found at the location
-specified then parent directories are searched for a file
-of the same name.</p></dd>
+<dd><p>Configuration file to read from. Defaults to the value of the
+<code>R_CONFIG_FILE</code> environment variable. If that isn't set, each directory is
+checked for <code>"config.yml"</code> and then <code>"config.yaml"</code>, starting with the
+working directory, and the nearest file is used. If you specify a file and
+it isn't found, parent directories are searched for a file of the same
+name.</p></dd>
 
 
 <dt id="arg-use-parent">use_parent<a class="anchor" aria-label="anchor" href="#arg-use-parent"></a></dt>
