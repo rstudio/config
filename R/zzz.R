@@ -10,10 +10,6 @@
   }
 }
 
-is_attached <- function(x) {
-  paste0("package:", x) %in% search()
-}
-
 is_loading_for_tests <- function() {
   identical(Sys.getenv("DEVTOOLS_LOAD"), "config")
 }

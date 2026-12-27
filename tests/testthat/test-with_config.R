@@ -73,3 +73,38 @@ test_that("with_config() handles R object", {
     "prod_value"
   )
 })
+
+test_that("with_config() accepts a path to a config file", {
+  path <- withr::local_tempfile(
+    fileext = ".yml",
+    lines = c("default:", "  key: from_file")
+  )
+
+  expect_equal(with_config(path, config::get("key")), "from_file")
+  expect_true(file.exists(path))
+})
+
+test_that("with_config() restores environment variables that were already set", {
+  withr::local_envvar(
+    R_CONFIG_ACTIVE = "original",
+    R_CONFIG_FILE = "original.yml",
+    CONFIG_TEST_SET = "original",
+    CONFIG_TEST_UNSET = NA
+  )
+  vars <- c(
+    "R_CONFIG_ACTIVE", "R_CONFIG_FILE", "CONFIG_TEST_SET", "CONFIG_TEST_UNSET"
+  )
+  before <- Sys.getenv(vars, unset = NA)
+  yaml <- "default:\n  key: value"
+  extra <- c(CONFIG_TEST_SET = "temporary", CONFIG_TEST_UNSET = "temporary")
+
+  during <- with_config(yaml, Sys.getenv(vars), .extra_env_vars = extra)
+  expect_equal(during[["R_CONFIG_ACTIVE"]], "default")
+  expect_equal(during[["CONFIG_TEST_SET"]], "temporary")
+  expect_equal(during[["CONFIG_TEST_UNSET"]], "temporary")
+  expect_identical(Sys.getenv(vars, unset = NA), before)
+
+  # also restored if the code fails
+  expect_error(with_config(yaml, stop("oops"), .extra_env_vars = extra), "oops")
+  expect_identical(Sys.getenv(vars, unset = NA), before)
+})
