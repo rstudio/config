@@ -67,6 +67,34 @@ production:
 config::get(config = "production")
 ```
 
+To inherit from more than one configuration, use a list, e.g. `inherits: [test, shared]`. If several of them define the same value, the one listed **first** is used. Values in the configuration itself always take precedence over inherited values.
+
+If `inherits` names a configuration that isn't defined in the file, `config::get()` gives a warning.
+
+### How nested values and sequences are combined
+
+Nested values are merged by name, so a configuration only needs to define the ones that differ. Sequences have no names to match, so they are replaced as a whole. For example:
+
+```{yaml, output.var = "config_yaml"}
+default:
+  database:
+    host: "localhost"
+    port: 5432
+  regions: ["north", "south"]
+
+production:
+  database:
+    host: "db.example.com"
+  regions: ["east"]
+```
+
+In the `production` configuration, `port` is inherited, but `regions` contains only `"east"`:
+
+```{r, with_config=TRUE, config_yml="config_yaml"}
+str(config::get("database", config = "production"))
+config::get("regions", config = "production")
+```
+
 ## Using R code inside the yaml file
 
 You can execute R code within configuration files by prefacing values with `!expr`. This could be useful in cases where you want to base configuration values on environment variables, R options, or even other config files. For example:
@@ -81,7 +109,7 @@ default:
 production:
   cores: !expr getOption("mc.cores")
   debug: !expr Sys.getenv("ENABLE_DEBUG") == "1"
-  server: !expr config::get("server", file = "etc/server-config.yml")
+  server: !expr config::get("server", file = "etc/server-config.yml", config = "default")
 ```
 
 
@@ -92,7 +120,7 @@ config::get("server")
 ```
 
 
-The production result will depend on the environment variables on the server:
+The production result is read from a second file, which only has a `default` configuration:
 
 
 ```{r, codeblock_label = "server-config.yml"}
@@ -104,12 +132,53 @@ cat(readLines("etc/server-config.yml"), sep = "\n")
 config::get("server", config = "production")
 ```
 
+The nested call uses `config = "default"` because it would otherwise look for the active configuration in `server-config.yml`, and warn if it isn't defined there.
 
+### Keeping secrets out of the file
 
+Don't store passwords, tokens or other secrets in `config.yml`, especially if you commit it to version control. Instead, set them as environment variables and read them with `!expr`:
 
-### Referencing previously assigned parameters
+```{yaml}
+default:
+  user: "app"
+  password: !expr Sys.getenv("DB_PASSWORD")
+```
 
-You can use any previously assigned parameter inside of R code so long as it is assigned directly.
+An expression can also call a function from an installed package, e.g. to read a secret from a credential store:
+
+```{yaml}
+default:
+  password: !expr keyring::key_get("my-database")
+```
+
+### Choosing what to inherit from
+
+The `inherits` value can also be an expression. For example, this lets an environment variable determine which configuration `production` inherits from:
+
+```{yaml, output.var = "config_yaml"}
+default:
+  trials: 5
+
+small:
+  trials: 10
+
+large:
+  trials: 100
+
+production:
+  inherits: !expr Sys.getenv("CONFIG_SIZE", "small")
+  dataset: "data.csv"
+```
+
+```{r, with_config=TRUE, config_yml="config_yaml"}
+config::get("trials", config = "production")
+```
+
+Unlike other expressions, an `inherits` expression can't refer to values in the configuration file.
+
+### Referencing other values
+
+You can use other values from the configuration inside R code, so long as they are at the top level and aren't expressions themselves.
 
 
 ```{yaml, output.var = "config_yaml"}
@@ -142,10 +211,12 @@ The ability to use R expressions gives substantial flexibility to allow configur
 
 However, keep in mind these limitations:
 
-- Any R expression can only refer to elements in the configuration file that it inherits from.
+- An R expression can only refer to top-level values. It can't refer to a nested value by name, even one next to it in the same section.
 - An R expression can not refer to another R expression.
 
-If the config file violates these limitations, `config::get()` will throw an error.
+Expressions are evaluated after inheritance is resolved, so they use the values of the requested configuration. For example, an expression in `default` uses a value from `production` if you request the `production` configuration. The order of values in the file doesn't matter.
+
+If an expression violates these limitations, `config::get()` usually throws an error because the name isn't found. However, if an object with the same name exists in base R, e.g. `date`, the expression uses that object instead, so avoid such names for computed values.
 
 If you request a single value, e.g. `config::get("dataset")`, only the expressions in that value are evaluated. If you call `config::get()` without a value, all expressions in the active configuration are evaluated.
 
