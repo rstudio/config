@@ -30,6 +30,32 @@ check your own system configuration! See
 <https://docs.posit.co/connect/admin/appendix/configuration/#R.ConfigActive>
 for detail.
 
+Connect sets `R_CONFIG_ACTIVE` for every app, even if your configuration
+file has no `rsconnect` section. In that case,
+[`config::get()`](https://rstudio.github.io/config/reference/get.md)
+uses the `default` configuration and gives a warning like this in the
+app’s log:
+
+    Warning: Unknown configuration 'rsconnect', using 'default'.
+    config.yml defines: default, production.
+
+The app still works. To avoid the warning, add an `rsconnect` section to
+the file. If you want it to use the same values as another
+configuration, it only needs an `inherits` line:
+
+config.yml
+
+``` yaml
+default:
+  trials: 5
+
+production:
+  trials: 30
+
+rsconnect:
+  inherits: production
+```
+
 ## Using config for staging and prod on multiple servers
 
 Many customers of Posit Connect will have separate Connect instances for
@@ -78,15 +104,15 @@ Connect](https://docs.posit.co/connect/news/#posit-connect-2023.05.0)
 added support for allowing users to override the value of
 `R_CONFIG_ACTIVE`.
 
-If using a version of Connect newer than `2023.05.0`, you can change the
-value of `R_CONFIG_ACTIVE` using the `envVars` argument of
+If using Connect `2023.05.0` or later, you can change the value of
+`R_CONFIG_ACTIVE` using the `envVars` argument of
 [`rsconnect::deployApp()`](https://rstudio.github.io/rsconnect/reference/deployApp.html#arguments)
 or the [Connect Server
 API](https://docs.posit.co/connect/api/#patch-/v1/content/-guid-/environment).
 
-If using a version of Connect less than or equal to `2023.05.0`, you can
-use `config` to set different values for staging and prod, by changing
-the environment variable that
+If using a version of Connect earlier than `2023.05.0`, you can use
+`config` to set different values for staging and prod, by changing the
+environment variable that
 [`config::get()`](https://rstudio.github.io/config/reference/get.md)
 looks at.
 

@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">config</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.2.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,10 +82,10 @@ environments.</p>
 <div class="section level2">
 <h2 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a>
 </h2>
-<p>Configurations are defined using a <a href="https://yaml.org/about.html" class="external-link">YAML</a> text file and are read by
-default from a file named <strong>config.yml</strong> in the current
-working directory (or parent directories if no config file is found in
-the initially specified directory).</p>
+<p>Configurations are defined using a <a href="https://yaml.org/" class="external-link">YAML</a> text file and are read by default from
+a file named <strong>config.yml</strong> (or
+<strong>config.yaml</strong>) in the current working directory or its
+nearest parent directory. See <a href="#configuration-files">Configuration files</a> for details.</p>
 <p>Configuration files include default values as well as values for
 arbitrary other named configurations, for example:</p>
 <p class="codeblock-label">
@@ -122,15 +122,17 @@ R
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">config</span><span class="fu">::</span><span class="fu"><a href="../reference/get.html">get</a></span><span class="op">(</span><span class="st">"dataset"</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] "data-sampled.csv"</span></span></code></pre>
-<p>The <code>get</code> function takes an optional <code>config</code>
-argument which determines which configuration to read values from (the
-“default” configuration is used if none is specified).</p>
+<p>The <code><a href="../reference/get.html">config::get()</a></code> function takes an optional
+<code>config</code> argument which determines which configuration to
+read values from. If you don’t specify it, the active configuration is
+used, as described in the next section.</p>
 </div>
 <div class="section level2">
 <h2 id="configurations">Configurations<a class="anchor" aria-label="anchor" href="#configurations"></a>
 </h2>
 <p>You can specify which configuration is currently active by setting
-the <code>R_CONFIG_ACTIVE</code> environment variable. The
+the <code>R_CONFIG_ACTIVE</code> environment variable. If it isn’t set,
+the <code>default</code> configuration is active. The
 <code>R_CONFIG_ACTIVE</code> variable is typically set within a
 site-wide <code>Renviron</code> or <code>Rprofile</code> (see <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Startup.html" class="external-link">R
 Startup</a> for details on these files).</p>
@@ -157,29 +159,89 @@ R
 </p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Sys.setenv.html" class="external-link">Sys.setenv</a></span><span class="op">(</span>R_CONFIG_ACTIVE <span class="op">=</span> <span class="st">"default"</span><span class="op">)</span></span></code></pre></div>
+<p>If the configuration you ask for isn’t defined in the file,
+<code><a href="../reference/get.html">config::get()</a></code> uses the <code>default</code> configuration
+and gives a warning:</p>
+<p class="codeblock-label">
+R
+</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">config</span><span class="fu">::</span><span class="fu"><a href="../reference/get.html">get</a></span><span class="op">(</span><span class="st">"trials"</span>, config <span class="op">=</span> <span class="st">"staging"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: Unknown configuration 'staging', using 'default'.</span></span>
+<span><span class="co">#&gt; config.yml defines: default, production.</span></span>
+<span><span class="co">#&gt; [1] 5</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="configuration-files">Configuration Files<a class="anchor" aria-label="anchor" href="#configuration-files"></a>
+<h2 id="configuration-files">Configuration files<a class="anchor" aria-label="anchor" href="#configuration-files"></a>
 </h2>
-<p>By default configuration data is read from a file named
-<strong>config.yml</strong> within the current working directory (or
-parent directories if no config file is found in the initially specified
-directory).</p>
+<p>By default, <code><a href="../reference/get.html">config::get()</a></code> looks for a file named
+<strong>config.yml</strong> and then <strong>config.yaml</strong> in the
+current working directory. If it finds neither, it looks for both in the
+parent directory, and so on. The nearest file is used, so a
+<strong>config.yaml</strong> in the working directory takes precedence
+over a <strong>config.yml</strong> in a parent directory.</p>
 <p>You can use the <code>file</code> argument of
 <code><a href="../reference/get.html">config::get</a></code> to read from an alternate location. For
 example:</p>
 <p class="codeblock-label">
 R
 </p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">config</span> <span class="op">&lt;-</span> <span class="fu">config</span><span class="fu">::</span><span class="fu"><a href="../reference/get.html">get</a></span><span class="op">(</span>file <span class="op">=</span> <span class="st">"conf/config.yml"</span><span class="op">)</span></span></code></pre></div>
 <p>If you don’t want to ever scan parent directories for configuration
 files then you can specify <code>use_parent = FALSE</code>:</p>
 <p class="codeblock-label">
 R
 </p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">config</span> <span class="op">&lt;-</span> <span class="fu">config</span><span class="fu">::</span><span class="fu"><a href="../reference/get.html">get</a></span><span class="op">(</span>file <span class="op">=</span> <span class="st">"conf/config.yml"</span>, use_parent <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<p>To change the file without changing your code, set the
+<code>R_CONFIG_FILE</code> environment variable, for example in
+<code>.Renviron</code>. It’s used whenever you don’t specify the
+<code>file</code> argument:</p>
+<pre><code>R_CONFIG_FILE=/path/to/config.yml</code></pre>
+</div>
+<div class="section level2">
+<h2 id="overriding-values-locally">Overriding values locally<a class="anchor" aria-label="anchor" href="#overriding-values-locally"></a>
+</h2>
+<p>You may want to change some values on your own machine, e.g. to use a
+local database, without editing the shared <strong>config.yml</strong>.
+You can do this by keeping your own values in a second file and
+combining the two with <code><a href="../reference/merge.html">config::merge()</a></code>.</p>
+<p>For example, if this is the shared file:</p>
+<p class="codeblock-label">
+config.yml
+</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="fu">default</span><span class="kw">:</span></span>
+<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a><span class="at">  </span><span class="fu">trials</span><span class="kw">:</span><span class="at"> </span><span class="dv">5</span></span>
+<span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a><span class="at">  </span><span class="fu">database</span><span class="kw">:</span></span>
+<span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a><span class="at">    </span><span class="fu">host</span><span class="kw">:</span><span class="at"> </span><span class="st">"db.example.com"</span></span>
+<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a><span class="at">    </span><span class="fu">port</span><span class="kw">:</span><span class="at"> </span><span class="dv">5432</span></span></code></pre></div>
+<p>then your own file only needs the values you want to change, in a
+<code>default</code> section:</p>
+<p class="codeblock-label">
+config.user.yml
+</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a><span class="fu">default</span><span class="kw">:</span></span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a><span class="at">  </span><span class="fu">database</span><span class="kw">:</span></span>
+<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a><span class="at">    </span><span class="fu">host</span><span class="kw">:</span><span class="at"> </span><span class="st">"localhost"</span></span></code></pre></div>
+<p>Read the shared configuration, then merge your own values into it if
+the file exists:</p>
+<p class="codeblock-label">
+R
+</p>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">config</span> <span class="op">&lt;-</span> <span class="fu">config</span><span class="fu">::</span><span class="fu"><a href="../reference/get.html">get</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/files.html" class="external-link">file.exists</a></span><span class="op">(</span><span class="st">"config.user.yml"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">user</span> <span class="op">&lt;-</span> <span class="fu">config</span><span class="fu">::</span><span class="fu"><a href="../reference/get.html">get</a></span><span class="op">(</span>file <span class="op">=</span> <span class="st">"config.user.yml"</span>, config <span class="op">=</span> <span class="st">"default"</span><span class="op">)</span></span>
+<span>  <span class="va">config</span> <span class="op">&lt;-</span> <span class="fu">config</span><span class="fu">::</span><span class="fu"><a href="../reference/merge.html">merge</a></span><span class="op">(</span><span class="va">config</span>, <span class="va">user</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p>Here <code>config$database$host</code> is <code>"localhost"</code>,
+while <code>trials</code> and <code>database$port</code> keep their
+shared values.</p>
+<p>Add <strong>config.user.yml</strong> to <code>.gitignore</code> so
+that you don’t commit it. Because this is ordinary code in your project,
+it’s clear to others that a local file can change the configuration.</p>
 </div>
 <div class="section level2">
 <h2 id="do-not-attach-the-package-using-libraryconfig">Do not attach the package using <code>library(config)</code><a class="anchor" aria-label="anchor" href="#do-not-attach-the-package-using-libraryconfig"></a>
