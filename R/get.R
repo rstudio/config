@@ -16,7 +16,8 @@
 #' The underlying reason is that the `get()` and `merge()` functions in
 #' `{config}` will mask these functions with the same names in base R.
 #'
-#' @param value Name of value (`NULL` to read all values)
+#' @param value Name of value (`NULL` to read all values). If you request a
+#'   single value, R expressions in other values aren't evaluated.
 #'
 #' @param config Name of configuration to read from. Defaults to
 #'   the value of the `R_CONFIG_ACTIVE` environment variable
@@ -154,6 +155,13 @@ get <- function(value = NULL,
 
     if (level == 1) {
       eval_env <- list2env(x[!is_expr & !is_list], envir = eval_env)
+
+      # expressions can't refer to each other, so skip any that weren't requested
+      if (is.character(value)) {
+        requested <- names(x) %in% value[1]
+        is_expr <- is_expr & requested
+        is_list <- is_list & requested
+      }
     }
     x[is_expr & !is_list] <- lapply(x[is_expr & !is_list], eval_fun, envir = eval_env)
     x[is_list] <- lapply(x[is_list], eval_recursively, level = level + 1)

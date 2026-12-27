@@ -9,6 +9,10 @@ directory is checked for `config.yml` and then `config.yaml` before moving to it
 parent, so a `config.yaml` is now used in preference to a `config.yml` further up
 (@M-Colley, #51).
 
+- `config::get("value")` now only evaluates the R expressions in the requested
+value. An expression that fails elsewhere in the configuration no longer causes
+an error unless you request that value or the whole configuration (#57).
+
 
 Bug fixes:
 
