@@ -26,7 +26,7 @@ The `config` package makes it easy to manage environment specific configuration 
 
 ## Usage
 
-Configurations are defined using a [YAML](https://yaml.org/about.html) text file and are read by default from a file named **config.yml** in the current working directory (or parent directories if no config file is found in the initially specified directory).
+Configurations are defined using a [YAML](https://yaml.org/) text file and are read by default from a file named **config.yml** (or **config.yaml**) in the current working directory (or parent directories if no config file is found in the initially specified directory).
 
 Configuration files include default values as well as values for arbitrary other named configurations, for example:
 

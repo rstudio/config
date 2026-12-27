@@ -9,8 +9,8 @@
 |language |(EN)                                          |
 |collate  |English_United Kingdom.utf8                   |
 |ctype    |English_United Kingdom.utf8                   |
-|tz       |GMT                                           |
-|date     |2026-12-26                                    |
+|tz       |Africa/Johannesburg                           |
+|date     |2026-12-27                                    |
 |pandoc   |3.6.1 @ C:\Users\apdev\scoop\shims\pandoc.exe |
 |quarto   |NA @ C:\Users\apdev\scoop\shims\quarto.exe    |
 

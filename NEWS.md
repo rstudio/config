@@ -1,4 +1,4 @@
-# config 0.3.2.9000 (development version)
+# config 0.4.0
 
 New features:
 
