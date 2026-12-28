@@ -1,23 +1,6 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-<style>
-.codeblock-label {
-  color: #000;
-  display: inline-block;
-  border-top-left-radius: .5rem;
-  border-top-right-radius: .5rem;
-  padding: 0.25rem 0.75rem;
-  background-color: #cccccc;
-  margin-bottom: 0;
-  font-size: 0.875em;
-  font-family: var(--bs-font-monospace);
-}
-  &#10;.codeblock-label + div.sourceCode {
-  margin-top: 0;
-}
-</style>
-
 # config <img src='man/figures/logo.svg' align="right" height="139" />
 
 <!-- badges: start -->
